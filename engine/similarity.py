@@ -30,8 +30,12 @@ def _classify_overlap(score_pct: float, high_threshold: float) -> str:
 def compute_similarity_pairs(
     submissions: list[SubmissionRecord],
     high_threshold: float = 70.0,
+    min_similarity: float = 12.0,
 ) -> pd.DataFrame:
-    """Compare every eligible pair using TF-IDF + Cosine Similarity and rank descending."""
+    """Compare every eligible pair using TF-IDF + Cosine Similarity and rank descending.
+
+    Pairs with similarity below ``min_similarity`` (default 12%) are omitted from display.
+    """
     eligible = [s for s in submissions if s.is_eligible]
     if len(eligible) < 2:
         return pd.DataFrame(columns=RANKED_COLUMNS)
@@ -59,6 +63,8 @@ def compute_similarity_pairs(
             raw_score = float(sim_matrix[i, j])
             clamped = max(0.0, min(1.0, raw_score))
             score_pct = round(clamped * 100.0, 1)
+            if score_pct < min_similarity:
+                continue
             sub_a = eligible[i]
             sub_b = eligible[j]
             rows.append(

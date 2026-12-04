@@ -28,11 +28,16 @@ class TestAssignmentGuardPipeline(unittest.TestCase):
         ranked = compute_similarity_pairs(records, high_threshold=70.0)
         self.assertFalse(ranked.empty)
 
-        # Identical/near-identical pair should rank higher than completely different pair
+        # Identical/near-identical pair should rank high and all displayed pairs must be >= 12%
         top_score = ranked.iloc[0]["Similarity (%)"]
-        bottom_score = ranked.iloc[-1]["Similarity (%)"]
+        min_score = ranked["Similarity (%)"].min()
         self.assertGreater(top_score, 80.0)
-        self.assertLess(bottom_score, 25.0)
+        self.assertGreaterEqual(min_score, 12.0)
+
+        # Unfiltered comparisons should include completely different pairs (< 12%)
+        all_ranked = compute_similarity_pairs(records, high_threshold=70.0, min_similarity=0.0)
+        self.assertGreater(len(all_ranked), len(ranked))
+        self.assertLess(all_ranked["Similarity (%)"].min(), 12.0)
 
     def test_highlighting_finds_shared_passages(self) -> None:
         text_a = (

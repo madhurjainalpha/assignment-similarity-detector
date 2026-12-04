@@ -681,7 +681,7 @@
       <div class="card kpi-card"><div class="kpi-label">Total Files</div><div id="kpiTotal" class="kpi-value">0</div></div>
       <div class="card kpi-card"><div class="kpi-label">Eligible</div><div id="kpiEligible" class="kpi-value">0</div></div>
       <div class="card kpi-card"><div class="kpi-label">Skipped</div><div id="kpiSkipped" class="kpi-value">0</div></div>
-      <div class="card kpi-card"><div class="kpi-label">Pairs Compared</div><div id="kpiPairs" class="kpi-value">0</div></div>
+      <div class="card kpi-card"><div class="kpi-label">Pairs Shown (≥12%)</div><div id="kpiPairs" class="kpi-value">0</div></div>
       <div class="card kpi-card"><div class="kpi-label">High Overlap</div><div id="kpiHigh" class="kpi-value">0</div></div>
     </section>
 
@@ -946,6 +946,7 @@
           }
           const score = Math.max(0, Math.min(1, dot / (a.norm * b.norm)));
           const pct = Math.round(score * 1000) / 10;
+          if (pct < 12) continue;
           const level = pct >= highThreshold ? "High Overlap" : (pct >= 40 ? "Moderate Overlap" : "Low Overlap");
           pairs.push({
             pair: `${eligible[i].studentName} vs ${eligible[j].studentName}`,

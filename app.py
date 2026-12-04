@@ -517,7 +517,7 @@ def main() -> None:
     col1.metric("Total Files", len(records))
     col2.metric("Eligible", len(eligible))
     col3.metric("Skipped", len(skipped))
-    col4.metric("Pairs Compared", len(ranked_df))
+    col4.metric("Pairs Shown (≥12%)", len(ranked_df))
     col5.metric("High Overlap", high_overlap_count)
 
     tab_overview, tab_results, tab_compare, tab_files = st.tabs(
